@@ -1,7 +1,7 @@
-FAIL  [강화군복지재단] 2026년도 제1회 강화군복지재단 직원 경력경쟁시험 공고 → https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81813
-FAIL  [한국산업은행] 한국산업은행 전문직원(보안 및 비상대비) 채용공고 → https://recruit.kdb.co.kr
-OK    [한경국립대학교] 한경국립대학교 전문경력관 나군(일반임기제) 경력경쟁채용시험 공고 → https://www.hknu.ac.kr/bbs/kor/69/100402/artclView.do?layout=unknown
-SKIP  [중대범죄수사청] url=None 이미 처리됨
-SKIP  [중대범죄수사청] url=None 이미 처리됨
-FAIL  [경기도 성남시 의회사무국] 2026년 제7회 성남시의회 지방임기제공무원 채용시험 시행계획  → https://sncouncil.go.kr/kr/news/bbsNotice.do?reform=view&amp;key=708b4f23295593c
-OK    [행정안전부] 중대범죄수사청수사관 경력경쟁채용시험 공고 → https://www.mois.go.kr
+OK    [국립중앙의료원] 기술직 6급 전산행정(정보보호팀) 채용 공고 → https://nmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=2
+OK    [경기도 평택시 의회사무국] 2026년도 제3회 평택시의회 지방임기제공무원 채용 재공고 → https://www.ptcouncil.go.kr/coun/base/noticeView.do
+OK    [전남광주통합특별시] 2026년도 제10회 전남광주통합특별시 지방임기제공무원 임용시험 → https://www.jeonnam-gwangju.go.kr/boardView.do?pageId=jngj28&amp;boardId=JG_0000
+OK    [전남광주통합특별시] 2026년도 제13회 전남광주통합특별시 지방임기제공무원 임용시험 → https://www.jeonnam-gwangju.go.kr/boardView.do?pageId=jngj28&amp;boardId=JG_0000
+OK    [경기도 화성시] 화성시 병점구보건소장(개방형직위) 채용계획 공고 → https://www.hscity.go.kr/www/gosi/BD_selectEmploymentDetail.do?q_cp=&amp;q_notAn
+OK    [서울특별시 금천구] 서울특별시 금천구 일반임기제(8급, 교통분야) 공무원 경력경쟁임 → https://www.geumcheon.go.kr/portal/tblSeolGosiDetailView.do?key=294&amp;notAncmt
+OK    [서울특별시 의회사무처] 서울특별시의회 시의회사무처장(개방형1호) 공개모집 → https://www.smc.seoul.kr/board/BoardList.do?boardTypeId=212&amp;menuId=001006011
