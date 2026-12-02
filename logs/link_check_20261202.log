@@ -1,1 +1,4 @@
-SKIP  [인천광역시 검단구] url=None 이미 처리됨
+FAIL  [서울의료원] 2026년 제42회 정규직 보안경비원 직원 모집 공고 → https://job.cleaneye.go.kr/user/ypCareersData.do?idx=81972
+OK    [서울올림픽기념국민체육진흥공단] 서울올림픽기념국민체육진흥공단 경륜경정 지원직 채용 → https://www.kspo.or.kr/kspo/singl/empmn/view.do?empmnId=783&menuNo=200186&pageIn
+OK    [국회 국회사무처] 2026년도 국회사무처 관리국 전문임기제공무원 마급(보건관리자) → https://gosi.assembly.go.kr
+FAIL  [한국철도공사] (주)KIB보험중개 비상임감사 모집공고(~12.15. 18:00 → ./selectBbsNttView.do;jsessionid=7k4iR3SuSUP0HPeG2bs0aVqR2zalmJMmeHuwC87YKVaNkkB
