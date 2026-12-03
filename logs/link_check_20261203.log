@@ -1,0 +1,6 @@
+FAIL  [재단법인 성북복지재단] 재단법인 성북복지재단 직원 채용 공고 → https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82041
+OK    [한국수자원공사] [한국수자원공사] 한강유역협력단 이천시현대화사업팀 특수직(기술관 → https://k-water.recruiter.co.kr/
+SKIP  [서울특별시 구로구 의회사무국] url=None 이미 처리됨
+SKIP  [경기도 과천시] url=None 이미 처리됨
+SKIP  [교육부 국립국제교육원] url=None 이미 처리됨
+FAIL  [한국철도공사] (주)KIB보험중개 비상임감사 모집공고 → https://www.kric.go.kr/jsp/employment/org/recruitDetail.jsp?board_seq=5651
