@@ -922,5 +922,11 @@
     "krid_ok": 3,
     "krid_fail": 0,
     "krid_collected": 34
+  },
+  {
+    "ts": "2026-12-04T06:22:23",
+    "krid_ok": 3,
+    "krid_fail": 0,
+    "krid_collected": 36
   }
 ]
