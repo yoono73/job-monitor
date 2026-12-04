@@ -1,1 +1,8 @@
-SKIP  [조달청] url=None 이미 처리됨
+FAIL  [인천스마트시티(주)] 인천스마트시티(주) 2026년 제7 채용공고(사업본부 총괄) → https://job.cleaneye.go.kr/user/ypCareersData.do?idx=82136
+FAIL  [경기도 시흥시] 2026년 제1회 시흥시 개방형직위(감사담당관) 선발시험 시행  → https://www.siheung.go.kr/main/jobInfoView/view.do?mId=0401070000&amp;idx=9620
+SKIP  [과학기술정보통신부 우정사업본부 경인지방우정청 의정부우체국] url=None 이미 처리됨
+OK    [한국방송통신대학교] 2026년 제7차 한국방송통신대학교 국가공무원 전입 및 지방공무 → https://www.knou.ac.kr/bbs/knou/58/824257/artclView.do?layout=unknown
+SKIP  [방송미디어통신위원회] url=None 이미 처리됨
+SKIP  [방송미디어통신위원회] url=None 이미 처리됨
+OK    [서울특별시 강북구 보건소] 서울특별시 강북구 일반임기제공무원(진료의사) 경력경쟁임용시험 재 → https://www.gangbuk.go.kr/health/bbs/B0000208/view.do?menuNo=400125&amp;nttId=18
+SKIP  [법무부 여수출입국.외국인사무소] url=None 이미 처리됨
