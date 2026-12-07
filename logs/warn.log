@@ -224,3 +224,4 @@
 2026-12-03 00:07:37,163 WARNING MOEF 오류 page=5: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Max retries exceeded with url: /1051000/recruitment/list?serviceKey=3hCu4IrHFEJa7N2igJ1Eka%2BPnWFjovEVcWhscZT5Bp5yvRQMbuGNtoBIlWuTuACRyACE0aFTt5LUhEWiZ1g9ag%3D%3D&pageNo=5&numOfRows=100&resultType=json (Caused by ConnectTimeoutError(<HTTPSConnection(host='apis.data.go.kr', port=443) at 0x76d58d3d0920>, 'Connection to apis.data.go.kr timed out. (connect timeout=20)'))
 2026-12-03 21:23:04,837 WARNING 나라일터(네트워크) 오류: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Read timed out. (read timeout=8)
 2026-12-04 10:57:53,641 WARNING 나라일터 /getItem 실패 idx=401321: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Read timed out. (read timeout=20)
+2026-12-07 03:04:24,457 WARNING 나라일터 /getItem 실패 idx=401398: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Read timed out. (read timeout=20)
