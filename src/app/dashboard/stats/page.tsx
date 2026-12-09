@@ -326,12 +326,31 @@ export default function StatsPage() {
       if (!user) return;
       const cols = "id,draw_no,numbers,method,category,matched_count,prize_rank,checked_draw_no";
       const testCols = "id,draw_no,numbers,method,category,matched_count,prize_rank,checked_draw_no";
-      const [{ data: real }, { data: test }] = await Promise.all([
-        supabase.from("saved_numbers").select(cols).eq("is_test", false).not("checked_draw_no", "is", null).order("checked_draw_no", { ascending: false }),
-        supabase.from("test_simulations").select(testCols).not("checked_draw_no", "is", null).order("checked_draw_no", { ascending: false }),
+      // 1000행 응답 상한을 넘어도 끝까지 읽는다 (테스트가 회차당 1000~2000건씩 쌓임)
+      const fetchAll = async <T,>(build: (from: number, to: number) => PromiseLike<{ data: T[] | null }>): Promise<T[]> => {
+        const out: T[] = [];
+        for (let from = 0; ; from += 1000) {
+          const { data } = await build(from, from + 999);
+          if (!data || data.length === 0) break;
+          out.push(...data);
+          if (data.length < 1000) break;
+        }
+        return out;
+      };
+      const [real, legacyTest, simTest] = await Promise.all([
+        fetchAll<MyNumberRow>((a, b) => supabase.from("saved_numbers").select(cols)
+          .eq("user_id", user.id).eq("is_test", false).not("checked_draw_no", "is", null)
+          .order("checked_draw_no", { ascending: false }).order("id").range(a, b) as unknown as PromiseLike<{ data: MyNumberRow[] | null }>),
+        // 예전 방식으로 saved_numbers에 저장된 테스트(예: 1253회)
+        fetchAll<Omit<MyNumberRow, "is_test">>((a, b) => supabase.from("saved_numbers").select(testCols)
+          .eq("user_id", user.id).eq("is_test", true).not("checked_draw_no", "is", null)
+          .order("checked_draw_no", { ascending: false }).order("id").range(a, b) as unknown as PromiseLike<{ data: Omit<MyNumberRow, "is_test">[] | null }>),
+        fetchAll<Omit<MyNumberRow, "is_test">>((a, b) => supabase.from("test_simulations").select(testCols)
+          .eq("user_id", user.id).not("checked_draw_no", "is", null)
+          .order("checked_draw_no", { ascending: false }).order("id").range(a, b) as unknown as PromiseLike<{ data: Omit<MyNumberRow, "is_test">[] | null }>),
       ]);
-      if (real) setMyNumbers(real as MyNumberRow[]);
-      if (test) setMyTestNumbers((test as Omit<MyNumberRow, "is_test">[]).map(r => ({ ...r, is_test: true })));
+      setMyNumbers(real);
+      setMyTestNumbers([...simTest, ...legacyTest].map(r => ({ ...r, is_test: true })));
     };
     fetchMyNumbers();
   }, [supabase, refreshTrigger]);
