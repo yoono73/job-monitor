@@ -259,7 +259,20 @@ export default function RankingPage() {
         .or("matched_count.gte.3,prize_rank.not.is.null")
         .order("checked_draw_no", { ascending: false });
 
-      const testRows = (testData ?? []) as TestWinner[];
+      // saved_numbers에 is_test=true로 저장된 테스트(구 방식)도 포함
+      const { data: legacyTestData } = await supabase
+        .from("saved_numbers")
+        .select("id,draw_no,numbers,method,category,is_test,matched_count,prize_rank,checked_draw_no")
+        .eq("is_test", true)
+        .eq("user_id", user.id)
+        .not("checked_draw_no", "is", null)
+        .or("matched_count.gte.3,prize_rank.not.is.null")
+        .order("checked_draw_no", { ascending: false });
+
+      const testRows = [
+        ...((testData ?? []) as TestWinner[]),
+        ...((legacyTestData ?? []) as TestWinner[]),
+      ];
       setTestWinners(testRows);
 
       // ③ 관련 회차 번호 조회 (draw_no 중복 제거) — 사용자+테스트 모두 포함

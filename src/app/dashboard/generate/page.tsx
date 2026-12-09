@@ -1587,21 +1587,40 @@ export default function GeneratePage() {
         set_idx: i + 1,
       };
     });
-    // 50개씩 나눠서 insert (Supabase limit 대비)
-    let failed = 0;
+    // 50개씩 나눠서 insert — 서버가 돌려준 행 수로 실제 저장 건수를 센다 (실패 청크는 2회 재시도)
+    let saved = 0;
+    let lastError = "";
     for (let i = 0; i < rows.length; i += 50) {
       const chunk = rows.slice(i, i + 50);
-      const { error } = await supabase.from("test_simulations").insert(chunk);
-      if (error) { failed += chunk.length; }
-      setTestMsg(`저장 중... ${Math.min(i + 50, 1000)}/1000`);
+      let ok = false;
+      for (let attempt = 0; attempt < 3 && !ok; attempt++) {
+        const { data, error } = await supabase.from("test_simulations").insert(chunk).select("id");
+        if (!error && data && data.length === chunk.length) {
+          saved += data.length;
+          ok = true;
+        } else {
+          lastError = error?.message ?? `응답 ${data?.length ?? 0}/${chunk.length}건`;
+          if (data && data.length > 0 && data.length < chunk.length) {
+            // 부분 저장 방지: 방금 들어간 행은 되돌리고 재시도
+            await supabase.from("test_simulations").delete().in("id", data.map(r => r.id));
+          }
+        }
+      }
+      setTestMsg(`저장 중... ${Math.min(i + 50, rows.length)}/${rows.length} (성공 ${saved})`);
     }
+    // 최종 확인: DB에 실제로 몇 건 있는지 다시 센다
+    const { count: dbCount } = await supabase
+      .from("test_simulations")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", userId)
+      .eq("draw_no", nextDrawNo);
     setTestBusy(false);
-    if (failed > 0) {
-      setTestMsg(`⚠️ ${failed}건 저장 실패 — 콘솔 확인`);
+    // 결과 메시지는 자동으로 사라지지 않게 유지 (다음 실행 때 갱신)
+    if (saved === rows.length) {
+      setTestMsg(`✅ ${nextDrawNo}회 테스트 ${saved}/${rows.length}세트 저장 확인 (DB 해당 회차 총 ${dbCount ?? "?"}건)`);
     } else {
-      setTestMsg(`✅ ${nextDrawNo}회 테스트 1000세트 저장 완료!`);
+      setTestMsg(`⚠️ ${nextDrawNo}회 ${saved}/${rows.length}세트만 저장됨 (DB 총 ${dbCount ?? "?"}건) — 원인: ${lastError || "알 수 없음"}`);
     }
-    setTimeout(() => setTestMsg(null), 4000);
   }, [userId, nextDrawNo, draws, bayesStats, supabase, testBusy]);
 
   const updateSetCount = (n: number) => {
@@ -1734,7 +1753,7 @@ export default function GeneratePage() {
             {testBusy ? testMsg : `🧪 ${nextDrawNo}회 1000세트 테스트 생성`}
           </button>
           {testMsg && !testBusy && (
-            <p className="text-xs text-emerald-400 font-semibold mt-2 text-center">{testMsg}</p>
+            <p className={`text-xs font-semibold mt-2 text-center ${testMsg.startsWith("⚠️") ? "text-rose-400" : "text-emerald-400"}`}>{testMsg}</p>
           )}
         </div>
       )}

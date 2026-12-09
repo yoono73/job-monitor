@@ -112,14 +112,15 @@ export default function HistoryPage() {
         .eq("user_id", user.id)
         .order("created_at", { ascending: false });
 
-      if (!saved || saved.length === 0) { setLoading(false); return; }
-
-      const allRows = saved as SavedRow[];
+      // saved_numbers가 0건이어도 test_simulations는 읽어야 하므로 여기서 종료하지 않는다
+      const allRows = (saved ?? []) as SavedRow[];
       const drawNos = [...new Set(allRows.map(s => s.draw_no))];
-      const { data: draws } = await supabase
-        .from("lotto_draws")
-        .select("draw_no,n1,n2,n3,n4,n5,n6,bonus,draw_date")
-        .in("draw_no", drawNos);
+      const { data: draws } = drawNos.length > 0
+        ? await supabase
+            .from("lotto_draws")
+            .select("draw_no,n1,n2,n3,n4,n5,n6,bonus,draw_date")
+            .in("draw_no", drawNos)
+        : { data: [] as DrawRow[] };
 
       const drawMap = new Map<number, DrawRow>();
       (draws as DrawRow[] ?? []).forEach(d => drawMap.set(d.draw_no, d));
@@ -139,13 +140,23 @@ export default function HistoryPage() {
       setItems(allRows.filter(s => !s.is_test).map(toHistoryItem));
 
       // test_simulations에서 개별 아이템 로드
-      const { data: testSimRaw } = await supabase
-        .from("test_simulations")
-        .select("id,draw_no,numbers,method,category,set_idx,created_at,checked_draw_no,matched_count,prize_rank")
-        .eq("user_id", user.id)
-        .order("created_at", { ascending: false });
+      // Supabase 1회 응답 상한(1000행)을 넘는 경우를 대비해 페이지 단위로 끝까지 읽는다
+      const testSimRaw: unknown[] = [];
+      for (let from = 0; ; from += 1000) {
+        const { data: page, error: pageErr } = await supabase
+          .from("test_simulations")
+          .select("id,draw_no,numbers,method,category,set_idx,created_at,checked_draw_no,matched_count,prize_rank")
+          .eq("user_id", user.id)
+          .order("draw_no", { ascending: false })
+          .order("set_idx", { ascending: true })
+          .order("id", { ascending: true })
+          .range(from, from + 999);
+        if (pageErr || !page || page.length === 0) break;
+        testSimRaw.push(...page);
+        if (page.length < 1000) break;
+      }
 
-      const testSimRows = (testSimRaw ?? []) as Array<{
+      const testSimRows = testSimRaw as Array<{
         id: string; draw_no: number; numbers: number[]; method: string; category: string;
         set_idx: number; created_at: string; checked_draw_no: number | null;
         matched_count: number | null; prize_rank: number | null;
