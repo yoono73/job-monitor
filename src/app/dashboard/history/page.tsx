@@ -185,7 +185,12 @@ export default function HistoryPage() {
         return toHistoryItem(fakeRow);
       });
 
-      setItemsTest([...legacyTest, ...testSimItems]);
+      // 최신 회차가 맨 위에 오도록 회차 내림차순 (같은 회차 안에서는 기존 순서 유지)
+      const mergedTest = [...testSimItems, ...legacyTest]
+        .map((it, i) => ({ it, i }))
+        .sort((a, b) => b.it.saved.draw_no - a.it.saved.draw_no || a.i - b.i)
+        .map(x => x.it);
+      setItemsTest(mergedTest);
       setTestSimGroups([]);
       setLoading(false);
     }
