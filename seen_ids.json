@@ -25,6 +25,8 @@
   "korail_27643",
   "korail_27644",
   "korail_27649",
+  "korail_27664",
+  "korail_27674",
   "kric_5539",
   "kric_5541",
   "kric_5542",
@@ -477,6 +479,8 @@
   "krid_82198",
   "krid_82204",
   "krid_82275",
+  "krid_82384",
+  "krid_82394",
   "moef_304012",
   "moef_304031",
   "moef_304055",
@@ -3272,6 +3276,7 @@
   "moef_307654",
   "moef_307655",
   "moef_307656",
+  "moef_307657",
   "moef_307658",
   "moef_307659",
   "moef_307660",
@@ -3588,6 +3593,8 @@
   "moef_307999",
   "moef_308000",
   "moef_308001",
+  "moef_308004",
+  "moef_308006",
   "moef_308007",
   "moef_308009",
   "moef_308010",
@@ -9889,5 +9896,7 @@
   "naraijari_401863",
   "naraijari_401864",
   "naraijari_401865",
-  "naraijari_401868"
+  "naraijari_401868",
+  "naraijari_401869",
+  "naraijari_401870"
 ]
