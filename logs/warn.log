@@ -229,3 +229,5 @@
 2026-12-07 04:07:51,955 WARNING 나라일터(시스템) 오류: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Read timed out. (read timeout=8)
 2026-12-07 23:31:13,419 WARNING 나라일터 /getItem 실패 idx=401474: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Read timed out. (read timeout=20)
 2026-12-08 03:54:12,037 WARNING 나라일터 /getItem 실패 idx=401558: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Read timed out. (read timeout=20)
+2026-12-10 00:07:48,181 WARNING MOEF 오류 page=3: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Read timed out. (read timeout=20)
+2026-12-10 00:08:06,795 WARNING 나라일터(보안) 오류: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Read timed out. (read timeout=8)
