@@ -335,3 +335,7 @@
 2026-12-19 13:04:41,919 WARNING 나라일터(시스템) 오류: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Read timed out. (read timeout=8)
 2026-12-19 13:04:56,852 WARNING 나라일터 /getItem 실패 idx=402508: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
 2026-12-19 13:05:07,461 WARNING 나라일터 /getItem 실패 idx=402506: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-12-21 00:57:24,756 WARNING MOEF 오류 page=2: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-12-21 00:57:39,886 WARNING 나라일터(보안) 오류: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Read timed out. (read timeout=8)
+2026-12-21 00:57:48,088 WARNING 나라일터(IT) 오류: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Read timed out. (read timeout=8)
+2026-12-21 00:57:57,445 WARNING 나라일터(네트워크) 오류: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Read timed out. (read timeout=8)
