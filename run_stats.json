@@ -1006,5 +1006,11 @@
     "krid_ok": 3,
     "krid_fail": 0,
     "krid_collected": 15
+  },
+  {
+    "ts": "2026-12-23T13:02:22",
+    "krid_ok": 3,
+    "krid_fail": 0,
+    "krid_collected": 15
   }
 ]
