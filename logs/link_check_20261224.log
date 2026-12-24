@@ -1,0 +1,6 @@
+SKIP  [서울특별시 중랑구 의회사무국] url=None 이미 처리됨
+FAIL  [서울특별시 의회사무처] 서울특별시의회 임기제공무원(언론홍보요원 등 2개 직위) 임용시험 → https://www.smc.seoul.kr/board/BoardDetail.do?pageIndex=&amp;menuId=001006011&am
+SKIP  [대법원 법원행정처] url=None 이미 처리됨
+OK    [경기도 구리시] 2026년도 제8회 구리시 지방임기제공무원 채용시험 시행계획 공 → https://www.guri.go.kr/www/selectBbsNttView.do?key=389&amp;bbsNo=41&amp;nttNo=15
+SKIP  [문화체육관광부 국립중앙박물관] url=None 이미 처리됨
+FAIL  [국토교통부] 국토교통부 노무분야 일반임기제공무원 경력경쟁채용시험 공고 → https://www.kric.go.kr/jsp/employment/org/recruitDetail.jsp?board_seq=5675
