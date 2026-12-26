@@ -23,7 +23,8 @@ type MethodKey =
   | "spread" | "recent10" | "midbias"
   | "tail_diversity" | "golden_zone" | "overdue_pick" | "triple_common"
   | "zone_balance" | "hot_recent" | "golden_combo"
-  | "overdue_focused" | "top5_guaranteed";
+  | "overdue_focused" | "top5_guaranteed"
+  | "first_prize";
 
 interface BayesStat {
   number: number;
@@ -725,6 +726,33 @@ function genGoldenCombo(): Six {
   return genBalance();
 }
 
+/* ── 1등패턴 전략 (first_prize) ── */
+// 역대 1등 조합의 실제 분포에서 조건을 매번 새로 계산한다.
+// 합계: 역대 합계 10~90 백분위 / 홀수 2~4 / 구간 3개↑ / 연속쌍 ≤1 / AC ≥7 / 23 이상 번호 2~4개
+function genFirstPrizePattern(draws: DrawRow[]): Six {
+  const sums = draws.map(d => d.n1 + d.n2 + d.n3 + d.n4 + d.n5 + d.n6).sort((a, b) => a - b);
+  const pct = (q: number) => sums.length ? sums[Math.min(sums.length - 1, Math.floor(q * (sums.length - 1)))] : (q < 0.5 ? 98 : 177);
+  const lo = pct(0.1), hi = pct(0.9);
+  const secOf = (n: number) => n <= 10 ? 0 : n <= 20 ? 1 : n <= 30 ? 2 : n <= 40 ? 3 : 4;
+  for (let t = 0; t < 20000; t++) {
+    const s = Array.from({ length: 45 }, (_, i) => i + 1).sort(() => Math.random() - 0.5).slice(0, 6).sort((a, b) => a - b) as Six;
+    const sum = s.reduce((a, b) => a + b, 0);
+    if (sum < lo || sum > hi) continue;
+    const odd = s.filter(n => n % 2 === 1).length;
+    if (odd < 2 || odd > 4) continue;
+    if (new Set(s.map(secOf)).size < 3) continue;
+    let cons = 0; for (let i = 0; i < 5; i++) if (s[i + 1] - s[i] === 1) cons++;
+    if (cons > 1) continue;
+    const diffs = new Set<number>();
+    for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) diffs.add(s[j] - s[i]);
+    if (diffs.size - 5 < 7) continue;
+    const high = s.filter(n => n >= 23).length;
+    if (high < 2 || high > 4) continue;
+    return s;
+  }
+  return genBalance();
+}
+
 /* ── 고급 8조건 필터 자동 생성 ── */
 function genAutoFilter(): Six {
   // AC값(Arithmetic Complexity): 모든 번호쌍 차이의 고유값 개수 - 5
@@ -858,23 +886,25 @@ const METHODS: Record<MethodKey, { category: string; icon: string; label: string
   golden_combo:    { category: "패턴기반", icon: "💎", label: "황금필터강화",  desc: "합계115~165 + 2~4홀 + 3구간↑ + 연속0~1쌍 4조건 동시 충족" },
   overdue_focused: { category: "통계기반", icon: "🕳️", label: "공백복귀집중",   desc: "장기 미출현 번호 집중 (오버듀 전용 풀)" },
   top5_guaranteed: { category: "베이지안", icon: "🏆", label: "TOP5보장",       desc: "베이지안 TOP5 중 1개 필수 포함" },
+  first_prize:     { category: "패턴기반", icon: "👑", label: "1등패턴",        desc: "역대 1등 조합 분포(합계·홀짝·구간·연속·AC·고저) 6조건 충족" },
 };
 
 // 새로 추가된 전략 (드롭다운에 NEW 표시) — 신규 전략이 생기면 여기에 키를 추가하세요
-const NEW_KEYS: MethodKey[] = ["tail_diversity", "golden_zone", "overdue_pick", "triple_common", "zone_balance", "hot_recent", "golden_combo"];
+const NEW_KEYS: MethodKey[] = ["tail_diversity", "golden_zone", "overdue_pick", "triple_common", "zone_balance", "hot_recent", "golden_combo", "first_prize"];
 // 각 NEW 전략의 추가 날짜 (표시용)
 const NEW_DATES: Partial<Record<MethodKey, string>> = {
   tail_diversity: "2026. 11. 1.", golden_zone: "2026. 11. 1.",
   overdue_pick:   "2026. 11. 1.", triple_common: "2026. 11. 1.",
   zone_balance:   "2026. 11. 7.", hot_recent:   "2026. 11. 7.",
   golden_combo:   "2026. 11. 7.",
+  first_prize:    "2026. 12. 26.",
 };
 
 const CATEGORY_GROUPS = [
   { cat: "개인화",  keys: ["fav"] as MethodKey[] },
   { cat: "베이지안", keys: ["bayes", "bayes_overdue", "top5_guaranteed"] as MethodKey[] },
   { cat: "통계기반", keys: ["hot", "cold", "pairs", "carryover", "norepeat", "overdue", "recent20", "recent10", "tail_diversity", "overdue_pick", "triple_common", "hot_recent", "overdue_focused"] as MethodKey[] },
-  { cat: "패턴기반", keys: ["pattern", "hot_pattern", "cold_pattern", "ac", "prime", "midbias", "golden_zone", "golden_combo"] as MethodKey[] },
+  { cat: "패턴기반", keys: ["pattern", "hot_pattern", "cold_pattern", "ac", "prime", "midbias", "golden_zone", "golden_combo", "first_prize"] as MethodKey[] },
   { cat: "균형기반", keys: ["random", "balance", "section", "ending", "spread", "zone_balance"] as MethodKey[] },
 ];
 
@@ -885,6 +915,7 @@ const DEFAULT_KEYS: MethodKey[] = [
 ];
 
 // 테스트 모드: fav 제외 모든 패턴
+const TEST_GAMES_PER_KEY = 33;
 const ALL_TEST_KEYS: MethodKey[] = [
   "bayes", "bayes_overdue",
   "hot", "cold", "pairs", "carryover", "norepeat", "overdue", "recent20", "recent10",
@@ -892,6 +923,7 @@ const ALL_TEST_KEYS: MethodKey[] = [
   "pattern", "hot_pattern", "cold_pattern", "ac", "prime", "midbias", "golden_zone", "golden_combo",
   "random", "balance", "section", "ending", "spread", "zone_balance",
   "overdue_focused", "top5_guaranteed",
+  "first_prize",
 ];
 
 function runGenerator(key: MethodKey, draws: DrawRow[], bayesStats?: BayesStat[], favorites?: number[], usedNumbers?: Set<number>): Six {
@@ -927,6 +959,7 @@ function runGenerator(key: MethodKey, draws: DrawRow[], bayesStats?: BayesStat[]
     case "golden_combo":    return genGoldenCombo();
     case "overdue_focused": return genOverdueFocused(draws);
     case "top5_guaranteed": return genTop5Guaranteed(bayesStats ?? []);
+    case "first_prize":     return genFirstPrizePattern(draws);
   }
 }
 
@@ -1572,9 +1605,21 @@ export default function GeneratePage() {
   const runTestMode = useCallback(async () => {
     if (!userId || !nextDrawNo || testBusy) return;
     setTestBusy(true);
+    // 중복 생성 방지: 이미 이 회차 테스트가 있으면 막는다 (1254회 2,000건 중복 사례)
+    const { count: existing } = await supabase
+      .from("test_simulations")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", userId)
+      .eq("draw_no", nextDrawNo);
+    if ((existing ?? 0) > 0) {
+      setTestBusy(false);
+      setTestMsg(`⚠️ ${nextDrawNo}회 테스트가 이미 ${existing}건 있어요 — 중복 생성을 막았습니다`);
+      return;
+    }
     setTestMsg("테스트 번호 생성 중...");
     const usedNums = new Set<number>();
-    const rows = Array.from({ length: 1000 }, (_, i) => {
+    // 전략별 게임 수를 똑같이 맞춘다 (전략 수 × TEST_GAMES_PER_KEY)
+    const rows = Array.from({ length: ALL_TEST_KEYS.length * TEST_GAMES_PER_KEY }, (_, i) => {
       const key = ALL_TEST_KEYS[i % ALL_TEST_KEYS.length];
       const m = METHODS[key];
       const numbers = runGenerator(key, draws, bayesStats, [], usedNums);
@@ -1743,14 +1788,14 @@ export default function GeneratePage() {
         <div className="mb-4 bg-slate-800 rounded-2xl p-4">
           <p className="text-xs text-slate-200 mb-2 font-semibold">🧪 전략 성능 테스트 (관리자 전용)</p>
           <p className="text-[11px] text-slate-300 mb-3">
-            {ALL_TEST_KEYS.length}개 패턴 순환 × 1000세트 → 테스트 데이터로 저장 (선호번호 제외)
+            {ALL_TEST_KEYS.length}개 전략 × 각 {TEST_GAMES_PER_KEY}세트 = {ALL_TEST_KEYS.length * TEST_GAMES_PER_KEY}세트 → 테스트 데이터로 저장 (회차당 1번만)
           </p>
           <button
             onClick={runTestMode}
             disabled={testBusy || !nextDrawNo}
             className="w-full py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white disabled:opacity-50 hover:bg-indigo-500 transition-colors"
           >
-            {testBusy ? testMsg : `🧪 ${nextDrawNo}회 1000세트 테스트 생성`}
+            {testBusy ? testMsg : `🧪 ${nextDrawNo}회 ${ALL_TEST_KEYS.length * TEST_GAMES_PER_KEY}세트 테스트 생성`}
           </button>
           {testMsg && !testBusy && (
             <p className={`text-xs font-semibold mt-2 text-center ${testMsg.startsWith("⚠️") ? "text-rose-400" : "text-emerald-400"}`}>{testMsg}</p>
