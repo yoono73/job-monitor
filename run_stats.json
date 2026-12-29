@@ -1,23 +1,5 @@
 [
   {
-    "ts": "2026-09-29T10:30:19",
-    "krid_ok": 3,
-    "krid_fail": 0,
-    "krid_collected": 47
-  },
-  {
-    "ts": "2026-09-29T10:32:27",
-    "krid_ok": 3,
-    "krid_fail": 0,
-    "krid_collected": 47
-  },
-  {
-    "ts": "2026-09-29T16:54:03",
-    "krid_ok": 3,
-    "krid_fail": 0,
-    "krid_collected": 47
-  },
-  {
     "ts": "2026-09-30T08:48:59",
     "krid_ok": 3,
     "krid_fail": 0,
@@ -1024,5 +1006,11 @@
     "krid_ok": 3,
     "krid_fail": 0,
     "krid_collected": 16
+  },
+  {
+    "ts": "2026-12-29T13:08:33",
+    "krid_ok": 3,
+    "krid_fail": 0,
+    "krid_collected": 11
   }
 ]
